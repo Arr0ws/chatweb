@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: xx-large;
+        }
+
+        div {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: x-large;
+        }
+
+        .sendMsg{
+            size: 50;
+        }
+
+        body {
+            background:  #ffffffde;
+            color: black;
+        }
+
+        body.dark {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .dark2 {
+           size: 50; 
+        }
+
+    </style>
+</head>
+<body>
+    <h2> (Pubz <span style="color: rgb(4, 54, 255);">Chat!</span>) <h2>
+    <div id="messages"></div>
+    <input type="text" id="msgInput" size="50" placeholder="Type Something..." />
+    <button id="sendMsg">Send</button>
+    <button id="dark2">Click me</button>
+
+    <script>
+        const socket = new WebSocket("ws://localhost:3000");
+        
+        let name = prompt("Enter your name before chatting!")
+
+        if (name === "Arr0ws") {
+            alert("HEY! thats MY name! >:(")
+        } else {
+            const joinMsg = document.createElement("p");
+            joinMsg.textContent = `${name} just joined!`;
+            document.getElementById("messages").appendChild(joinMsg);
+            socket.send(`${name} just joined!`);
+        }
+
+        socket.onmessage = (event) => {
+            const msg = document.createElement("p");
+            msg.textContent = event.data;
+            document.getElementById("messages").appendChild(msg);
+        };
+
+        const btn = document.getElementById("sendMsg")
+
+        btn.onclick = () => {
+            const input = document.getElementById("msgInput");
+            const chat = document.getElementById("messages")
+            const msg = document.createElement("p")
+            if (input.value === "") return;
+
+            if (input.value === "easter") {
+                alert("test")
+                return;
+            } 
+
+            msg.textContent = `${name}: ${input.value}`;
+
+            chat.appendChild(msg)
+            socket.send(`${name}: ${input.value}`); 
+            input.value = "";
+        }
+
+        
+
+        const dark = document.getElementById("dark2")
+
+        dark.onclick = () => {
+            document.body.classList.toggle("dark")
+        }
+
+        // joinMsg.textContent = `${name} just joined!`;
+        // msg.textContent = `${name}: ${input.value}`;
+    </script>
+</body>
+</html>
